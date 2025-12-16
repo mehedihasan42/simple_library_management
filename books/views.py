@@ -1,3 +1,4 @@
+from rest_framework.generics import ListCreateAPIView
 from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -7,19 +8,23 @@ from . import serialization
 from rest_framework.decorators import api_view
 
 # Create your views here.
-@api_view(['GET','POST'])
-def author_list_create(request):
-    if request.method == 'GET':
-        authors = models.Author.objects.all()
-        serializer = serialization.AuthorSerializer(authors,many=True)
-        return Response(serializer.data,status=status.HTTP_200_OK)
-    elif request.method == 'POST':
-        serializer = serialization.AuthorSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data,status=status.HTTP_201_CREATED)
-        return Response(serializer.data,status=status.HTTP_404_NOT_FOUND)
+# @api_view(['GET','POST'])
+# def author_list_create(request):
+#     if request.method == 'GET':
+#         authors = models.Author.objects.all()
+#         serializer = serialization.AuthorSerializer(authors,many=True)
+#         return Response(serializer.data,status=status.HTTP_200_OK)
+#     elif request.method == 'POST':
+#         serializer = serialization.AuthorSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data,status=status.HTTP_201_CREATED)
+#         return Response(serializer.data,status=status.HTTP_404_NOT_FOUND)
 
+
+class AuthorListCreateView(ListCreateAPIView):
+    queryset = models.Author.objects.all()
+    serializer_class = serialization.AuthorSerializer
 
 @api_view(['GET','POST'])
 def book_list_create(request):
@@ -33,3 +38,5 @@ def book_list_create(request):
             serializer.save()
             return Response(serializer.data,status=status.HTTP_201_CREATED)
         return Response(serializer.data,status=status.HTTP_404_NOT_FOUND)
+
+# 34:00

@@ -6,6 +6,6 @@ router = DefaultRouter()
 
 
 urlpatterns = [
-    path('author/', views.author_list_create,name="author_list_create"),
+    path('author/', views.AuthorListCreateView.as_view(),name="author_list_create"),
     path('books/', views.book_list_create,name="book_list_create")
 ]
